@@ -107,7 +107,8 @@ spelling is `Entrées` (with the accent) everywhere — in the form, the seed
 data, and the table — so items group under one category instead of two.
 
 ### How to Run
-
+Open the project folder in intellij ultimate, click run
+or
 Prerequisites: Java 17, MySQL running locally (see
 `docs/database-setup.md` — import `db/schema.sql`, then `db/seed-data.sql`).
 
@@ -119,8 +120,12 @@ Then open <http://localhost:8080/Menu/list>. (On Windows, use
 `mvnw.cmd spring-boot:run`.)
 
 If you are not logged in, the application redirects you to
-<http://localhost:8080/login>. Sign in with the demo credentials above,
+<http://localhost:8080/login>. Sign in with the demo credentials,
 then you will be sent to the secure menu list page.
+
+demo credentials: 
+username:admin 
+password:Pa$$w0rd
 
 ### Testing
 
