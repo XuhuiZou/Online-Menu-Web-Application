@@ -25,6 +25,7 @@ The application supports the full CRUD (Create, Read, Update, Delete) workflow f
 - **Add menu item (Create):** Enter the item name, category, description, and price, then save the new record.
 - **Update menu item (Update):** Open a pre-populated form, edit the item, and save the changes.
 - **Delete menu item (Delete):** Remove an item after a browser confirmation prompt.
+- **Secure staff login:** Require authentication before menu management pages can be accessed.
 
 ### Endpoints
 
@@ -67,6 +68,19 @@ MenuRepository  (Spring Data JPA)
 MySQL database "menu", table "menu_item"
 ```
 
+### Security
+
+The application uses Spring Security with a custom login page. Users must log in before they can access the menu list, add form, update form, or delete action.
+
+- Login page: `/login`
+- Protected pages: `/Menu/**`
+- Logout: available from the menu pages
+
+Demo credentials for this project:
+
+- Username: `admin`
+- Password: `Pa$$w0rd`
+
 ### Database
 
 The application connects to a local MySQL database named `menu` at `localhost:3306`. Hibernate automatic schema creation is disabled, so the table must exist before the application starts.
@@ -103,6 +117,10 @@ Prerequisites: Java 17, MySQL running locally (see
 
 Then open <http://localhost:8080/Menu/list>. (On Windows, use
 `mvnw.cmd spring-boot:run`.)
+
+If you are not logged in, the application redirects you to
+<http://localhost:8080/login>. Sign in with the demo credentials above,
+then you will be sent to the secure menu list page.
 
 ### Testing
 
@@ -154,6 +172,17 @@ Price:        ______________
 
 The Update page uses the same form, pre-filled with the selected item's values.
 
+**Login Page (Security)**
+
+```
+localhost:8080/login
+
+Online Menu Manager
+Username: [________]
+Password: [________]
+[ Log In ]
+```
+
 **Delete Confirmation**
 
 ```
@@ -189,9 +218,22 @@ Start WAMPServer and wait until its tray icon turns green, which means MySQL is 
 
 ### 3. Create the database and table
 
+You can use **either setup path** below — both work. Pick the one you prefer.
+
+**Option A: one-file import**
+
 1. Open phpMyAdmin at `http://localhost/phpmyadmin`.
 2. Select the **Import** tab, choose the file `database/menu.sql` from this repository, and click **Go**. (You can also paste the file's contents into the **SQL** tab and run it.)
-3. Confirm that the `menu` database now contains a `menu_item` table with five sample rows.
+3. Confirm that the `menu` database now contains a `menu_item` table with sample rows.
+
+**Option B: split schema + seed files**
+
+1. Open phpMyAdmin at `http://localhost/phpmyadmin`.
+2. Import `db/schema.sql` first.
+3. Then import `db/seed-data.sql`.
+4. Confirm that the `menu` database now contains the `menu_item` table with sample rows.
+
+The repository keeps both options so users can choose whichever setup style is easier for them.
 
 The script creates the `menu` database (UTF-8, so the category "Entrées" saves correctly), the `menu_item` table, and sample menu items. Running it again resets the table to the sample data. Hibernate automatic schema creation is disabled, so this step is required before the application starts.
 
@@ -217,6 +259,12 @@ http://localhost:8080/Menu/list
 ```
 
 You should see the menu list with the sample items. Use **Add New Menu Item**, **Update**, and **Delete** to test the CRUD features.
+
+If the security setup is working correctly:
+
+- visiting `/Menu/list` while logged out redirects to `/login`
+- logging in with `admin` / `Pa$$w0rd` opens the menu manager
+- clicking **Log Out** returns you to the login page
 
 ### Troubleshooting
 

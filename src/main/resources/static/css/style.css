@@ -45,7 +45,8 @@ body {
 }
 
 .menu-card,
-.form-card {
+.form-card,
+.login-card {
     background: #ffffff;
     border-radius: 12px;
     border: 1px solid #e5e5e5;
@@ -53,8 +54,13 @@ body {
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
 }
 
-.form-card {
+.form-card,
+.login-card {
     padding: 2rem;
+}
+
+.login-card {
+    max-width: 430px;
 }
 
 .badge-cat {
