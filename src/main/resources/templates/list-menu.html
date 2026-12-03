@@ -20,10 +20,13 @@
                 <div class="workspace-label mb-1">RESTAURANT WORKSPACE</div>
                 <h5 class="font-weight-bold mb-4">Online Menu Manager</h5>
                 <a th:href="@{/Menu/viewAddForm}" class="btn btn-add btn-block mb-3">+ Add New Menu Item</a>
+                <form th:action="@{/logout}" method="post" class="mt-3">
+                    <button type="submit" class="btn btn-outline-secondary btn-block">Log Out</button>
+                </form>
             </div>
             <div class="text-muted small">
                 <div class="font-weight-bold text-dark">Online Menu Web Application</div>
-                <div>Menu management</div>
+                <div>Secure menu management</div>
             </div>
         </div>
 
