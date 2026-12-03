@@ -107,15 +107,16 @@ spelling is `Entrées` (with the accent) everywhere — in the form, the seed
 data, and the table — so items group under one category instead of two.
 
 ### How to Run
-Open the project folder in intellij ultimate, click run
-or
 Prerequisites: Java 17, MySQL running locally (see
 `docs/database-setup.md` — import `db/schema.sql`, then `db/seed-data.sql`).
 
 ```bash
 ./mvnw spring-boot:run
 ```
-
+or
+```bash
+Open the project folder in intellij ultimate, click run
+```
 Then open <http://localhost:8080/Menu/list>. (On Windows, use
 `mvnw.cmd spring-boot:run`.)
 
